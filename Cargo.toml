@@ -1,0 +1,11 @@
+[package]
+name = "qrt"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "qrt"
+crate-type = ["cdylib"]
+
+[dependencies]
+gc = { version = "0.5.1", features = ["derive"] }
