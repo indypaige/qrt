@@ -339,3 +339,8 @@ pub extern "C" fn print_dec(value: f64) {
 pub extern "C" fn print_bin(value: i64) {
     print!("{value:b}");
 }
+
+#[unsafe(no_mangle)]
+pub extern "C" fn plus_one(value: i64) -> i64 {
+    value + 1
+}
