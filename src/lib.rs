@@ -290,12 +290,13 @@ pub unsafe extern "C" fn gc_clone_ref(
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn gc_release(
     heap: *mut GcHeap,
-    reference: GcRef,
+    reference: *const GcRef,
 ) -> i32 {
     if heap.is_null() {
         return INVALID_ARGUMENT;
     }
 
+    let reference = unsafe { *reference };
     let heap = unsafe { &mut *heap };
 
     if heap.runtime.release(reference) {
@@ -308,12 +309,13 @@ pub unsafe extern "C" fn gc_release(
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn print_string(
     heap: *mut GcHeap,
-    reference: GcRef,
+    reference: *const GcRef,
 ) -> i32 {
     if heap.is_null() {
         return INVALID_ARGUMENT;
     }
 
+    let reference = unsafe { *reference };
     let heap = unsafe { &*heap };
 
     match heap.runtime.string_get(reference) {
